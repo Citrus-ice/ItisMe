@@ -1,0 +1,412 @@
+/*
+ * CardCraft-inspired Reading Card Themes (adapted from D:\Study\card-craft)
+ * Scoped under .cc-card so it integrates cleanly with Ink Utility UI.
+ */
+
+.cc-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cc-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cc-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.cc-meta {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.cc-footer-bar {
+  margin-top: 20px;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+/* Font sizes */
+.cc-size-sm .cc-prose { font-size: 13px; line-height: 1.65; }
+.cc-size-md .cc-prose { font-size: 14.5px; line-height: 1.75; }
+.cc-size-lg .cc-prose { font-size: 16.5px; line-height: 1.82; }
+
+/* ---------------- Theme 1: 墨白精排 (Ink Utility Default) ---------------- */
+.cc-theme-ink {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #18181b;
+  --cc-text-primary: #111111;
+  --cc-text-secondary: #3f3f46;
+  --cc-text-muted: #737373;
+  --cc-accent: #18181b;
+  --cc-accent-soft: #f4f4f5;
+  --cc-quote-bg: #fafafa;
+  --cc-quote-border: #18181b;
+  --cc-code-bg: #fafafa;
+  --cc-code-border: #e4e4e7;
+  --cc-code-head-bg: #f4f4f5;
+  --cc-table-head: #f4f4f5;
+}
+.cc-theme-ink .cc-card-inner { padding: 24px 28px; }
+.cc-theme-ink .cc-badge {
+  background: #18181b;
+  color: #ffffff;
+}
+.cc-theme-ink .cc-meta { color: #737373; }
+.cc-theme-ink .cc-footer-bar {
+  border-top: 1px solid #f4f4f5;
+  color: #a1a1aa;
+}
+.cc-theme-ink .cc-prose h1 {
+  border-bottom: 1.5px solid #18181b;
+  padding-bottom: 0.4em;
+}
+.cc-theme-ink .cc-prose h2 {
+  padding-left: 10px;
+  border-left: 3px solid #18181b;
+}
+
+/* ---------------- Theme 2: 苹果极简白 (CardCraft Apple Minimal) ---------------- */
+.cc-theme-apple {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+  box-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.12);
+  --cc-text-primary: #0f172a;
+  --cc-text-secondary: #334155;
+  --cc-text-muted: #64748b;
+  --cc-accent: #2563eb;
+  --cc-accent-soft: #eff6ff;
+  --cc-quote-bg: #f8fafc;
+  --cc-quote-border: #3b82f6;
+  --cc-code-bg: #f8fafc;
+  --cc-code-border: #e2e8f0;
+  --cc-code-head-bg: #f1f5f9;
+  --cc-table-head: #f1f5f9;
+}
+.cc-theme-apple .cc-card-inner { padding: 26px 30px; }
+.cc-theme-apple .cc-badge {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+.cc-theme-apple .cc-meta { color: #64748b; }
+.cc-theme-apple .cc-footer-bar {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  color: #64748b;
+}
+.cc-theme-apple .cc-prose h2 {
+  color: #1e3a8a;
+  padding-left: 10px;
+  border-left: 3px solid #2563eb;
+}
+
+/* ---------------- Theme 3: 复古纸张 (CardCraft Retro Paper) ---------------- */
+.cc-theme-retro {
+  background-color: #fbf4e4;
+  background-image: repeating-linear-gradient(
+      0deg,
+      rgba(120, 90, 50, 0.03) 0px,
+      rgba(120, 90, 50, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    radial-gradient(rgba(120, 90, 50, 0.045) 1px, transparent 0);
+  background-size: 100% 28px, 16px 16px;
+  border: 1px solid #c7b28e;
+  padding: 10px;
+  color: #2c2218;
+  font-family: "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", Georgia, serif;
+  --cc-text-primary: #2c2218;
+  --cc-text-secondary: #4b3c2c;
+  --cc-text-muted: #7f6c56;
+  --cc-accent: #9a3412;
+  --cc-accent-soft: rgba(154, 52, 18, 0.09);
+  --cc-quote-bg: #f5ecd7;
+  --cc-quote-border: #9a3412;
+  --cc-code-bg: #f3e9d2;
+  --cc-code-border: #d8c5a0;
+  --cc-code-head-bg: #efe3c8;
+  --cc-table-head: #efe3c8;
+}
+.cc-theme-retro .cc-card-inner {
+  border: 1.5px solid #c7b28e;
+  outline: 1px solid rgba(199, 178, 142, 0.7);
+  outline-offset: 3px;
+  border-radius: 4px;
+  padding: 20px 26px;
+}
+.cc-theme-retro .cc-header-bar {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #c7b28e;
+}
+.cc-theme-retro .cc-badge {
+  border: 1.5px solid #9a3412;
+  border-radius: 4px;
+  color: #9a3412;
+  background: rgba(154, 52, 18, 0.08);
+  font-weight: 700;
+}
+.cc-theme-retro .cc-meta {
+  color: #7f6c56;
+  font-style: italic;
+}
+.cc-theme-retro .cc-footer-bar {
+  border-top: 1px dashed #c7b28e;
+  color: #7f6c56;
+}
+.cc-theme-retro .cc-prose h1 {
+  border-bottom: 2px solid #9a3412;
+  padding-bottom: 6px;
+}
+
+/* ---------------- Theme 4: 极客终端黑 (CardCraft Geek Terminal) ---------------- */
+.cc-theme-terminal {
+  background-color: #0b1016;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid rgba(52, 211, 153, 0.26);
+  color: #ecfdf5;
+  --cc-text-primary: #ecfdf5;
+  --cc-text-secondary: #cbd5e1;
+  --cc-text-muted: #94a3b8;
+  --cc-accent: #34d399;
+  --cc-accent-soft: rgba(16, 185, 129, 0.14);
+  --cc-quote-bg: rgba(16, 185, 129, 0.08);
+  --cc-quote-border: #10b981;
+  --cc-code-bg: #05080c;
+  --cc-code-border: rgba(52, 211, 153, 0.24);
+  --cc-code-head-bg: #121a24;
+  --cc-table-head: #121a24;
+}
+.cc-terminal-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: #64748b;
+}
+.cc-theme-terminal .cc-card-inner { padding: 20px 26px; }
+.cc-theme-terminal .cc-badge {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 6px;
+}
+.cc-theme-terminal .cc-meta { color: #94a3b8; }
+.cc-theme-terminal .cc-footer-bar {
+  border-top: 1px solid rgba(52, 211, 153, 0.18);
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.cc-theme-terminal .cc-prose h1::before {
+  content: "> ";
+  color: #34d399;
+}
+.cc-theme-terminal .cc-prose h2::before {
+  content: "// ";
+  color: #34d399;
+  opacity: 0.85;
+}
+
+/* ---------------- Prose Typography (shared across themes) ---------------- */
+.cc-prose {
+  color: var(--cc-text-secondary);
+  word-break: break-word;
+  max-width: 78ch;
+}
+.cc-prose > *:first-child { margin-top: 0 !important; }
+.cc-prose > *:last-child { margin-bottom: 0 !important; }
+
+.cc-prose h1 {
+  font-size: 1.48em;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--cc-text-primary);
+  margin: 0 0 0.65em;
+  letter-spacing: -0.015em;
+}
+.cc-prose h2 {
+  font-size: 1.15em;
+  line-height: 1.38;
+  font-weight: 700;
+  color: var(--cc-text-primary);
+  margin: 1.15em 0 0.5em;
+}
+.cc-prose h3 {
+  font-size: 1.02em;
+  font-weight: 600;
+  color: var(--cc-text-primary);
+  margin: 0.9em 0 0.35em;
+}
+.cc-prose p { margin: 0.55em 0; }
+.cc-prose strong { color: var(--cc-text-primary); font-weight: 700; }
+.cc-prose em { color: var(--cc-accent); font-style: italic; }
+.cc-prose mark {
+  background: #fef08a;
+  color: #18181b;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+.cc-prose ul {
+  list-style-type: disc;
+  padding-left: 1.4em;
+  margin: 0.5em 0;
+}
+.cc-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.4em;
+  margin: 0.5em 0;
+}
+.cc-prose li { margin: 0.28em 0; }
+.cc-prose li::marker {
+  color: var(--cc-accent);
+  font-weight: 700;
+}
+
+.cc-prose ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+.cc-prose ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.cc-prose ul[data-type="taskList"] li input[type="checkbox"] {
+  accent-color: var(--cc-accent);
+  margin-top: 0.3em;
+}
+
+.cc-prose blockquote {
+  margin: 0.8em 0;
+  padding: 0.6em 0.95em;
+  background-color: var(--cc-quote-bg);
+  border-left: 3.5px solid var(--cc-quote-border);
+  border-radius: 0 8px 8px 0;
+  color: var(--cc-text-primary);
+}
+.cc-prose blockquote p { margin: 0.2em 0; }
+
+.cc-prose hr {
+  border: none;
+  border-top: 1px dashed var(--cc-code-border);
+  margin: 1em 0;
+}
+
+.cc-prose :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  padding: 0.12em 0.38em;
+  border-radius: 5px;
+  background-color: var(--cc-accent-soft);
+  color: var(--cc-accent);
+  border: 1px solid var(--cc-code-border);
+}
+
+.cc-prose .cc-code-wrap {
+  margin: 0.85em 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--cc-code-border);
+  background: var(--cc-code-bg);
+}
+.cc-prose .cc-code-head {
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--cc-code-border);
+  background: var(--cc-code-head-bg);
+}
+.cc-prose .cc-code-lang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cc-text-muted);
+}
+.cc-prose pre {
+  margin: 0;
+  padding: 10px 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  line-height: 1.55;
+  color: var(--cc-text-primary);
+}
+.cc-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+.cc-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85em 0;
+  font-size: 0.9em;
+  border: 1px solid var(--cc-code-border);
+}
+.cc-prose th,
+.cc-prose td {
+  padding: 0.5em 0.7em;
+  text-align: left;
+  border-bottom: 1px solid var(--cc-code-border);
+  border-right: 1px solid var(--cc-code-border);
+}
+.cc-prose th:last-child,
+.cc-prose td:last-child { border-right: none; }
+.cc-prose tr:last-child td { border-bottom: none; }
+.cc-prose th {
+  background: var(--cc-table-head);
+  color: var(--cc-text-primary);
+  font-weight: 700;
+}
+
+/* Structured 4-section read card blocks */
+.cc-section-card {
+  margin: 0.9em 0;
+  padding: 0.85em 1em;
+  border-radius: 10px;
+  border: 1px solid var(--cc-code-border);
+  background: var(--cc-quote-bg);
+}
+.cc-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--cc-text-primary);
+}

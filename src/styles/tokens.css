@@ -1,0 +1,150 @@
+/*
+ * 墨白工具风 UI (Ink Utility UI) — 通用视觉设计令牌
+ */
+
+:root {
+  /* 墨黑主色与高对比深面 */
+  --ink-black: #000000;
+  --ink-primary: #111111;
+  --ink-deep: #0a0a0a;
+  --surface-ink: #0e0e11;
+  --surface-ink-elevated: #16161a;
+  --surface-ink-hover: #1c1c21;
+
+  /* 三层中性表面 */
+  --bg-canvas: #f3f4f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-muted: #f4f4f5;
+
+  /* 四级文本灰阶（zinc） */
+  --text-strong: #18181b;
+  --text-body: #3f3f46;
+  --text-secondary: #52525b;
+  --text-muted: #737373;
+  --text-subtle: #a1a1aa;
+
+  /* 边框色阶 */
+  --border-subtle: #f4f4f5;
+  --border-default: #e4e4e7;
+  --border-strong: #a1a1aa;
+  --border-ink: #18181b;
+
+  /* 克制的语义微点缀（仅用于小面积信号） */
+  --accent-blue: #2563eb;
+  --accent-blue-ink: #1d4ed8;
+  --accent-blue-bg: #eff6ff;
+  --accent-blue-border: #bfdbfe;
+
+  --accent-emerald: #059669;
+  --accent-emerald-ink: #047857;
+  --accent-emerald-bg: #ecfdf5;
+  --accent-emerald-border: #a7f3d0;
+
+  --accent-indigo-ink: #4338ca;
+
+  --accent-amber-ink: #92400e;
+  --accent-amber-bg: #fffbeb;
+  --accent-amber-border: #fde68a;
+
+  --accent-rose: #f43f5e;
+  --accent-rose-ink: #be123c;
+  --accent-rose-bg: #fff1f2;
+  --accent-rose-border: #fecdd3;
+
+  /* 字体栈 */
+  --font-sans: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", ui-sans-serif,
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 递减圆角层级 */
+  --radius-2xl: 16px;
+  --radius-xl: 12px;
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+  --radius-pill: 9999px;
+
+  /* 轻阴影（常驻无重阴影） */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+  /* 干脆微动效 */
+  --dur-micro: 90ms;
+  --dur-instant: 120ms;
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+  --press-scale: 0.97;
+  --press-scale-card: 0.985;
+  --press-scale-icon: 0.92;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-deep);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.iu-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-2xl);
+}
+
+.iu-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.iu-card:hover {
+  border-color: var(--border-ink);
+  box-shadow: var(--shadow-hover);
+}
+
+.iu-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid rgba(228, 228, 231, 0.75);
+  border-radius: var(--radius-xl);
+}
+
+/* 极黑强调表面（单个视口至多 1 处） */
+.iu-ink-surface {
+  background-color: var(--surface-ink);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.iu-pressable {
+  transition: transform var(--dur-micro) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.iu-pressable:active {
+  transform: scale(var(--press-scale));
+}
